@@ -49,8 +49,10 @@ class SimpleAgent:
 
     def _plan(self):
         if "总结" in self.goal:
+            # 提取关键词：去掉前缀和后缀
+            query = self.goal.replace("请帮我总结一下关于", "").replace("的笔记", "").strip()
             return [
-                {"action": "search_notes", "params": {"query": self.goal}},
+                {"action": "search_notes", "params": {"query": query}},
                 {"action": "summarize_notes", "params": {"note_content": "{{search_result}}"}}
             ]
         else:
@@ -79,5 +81,5 @@ class SimpleAgent:
 
 if __name__ == "__main__":
     agent = SimpleAgent()
-    agent.receive_goal("请帮我总结一下关于Vibe Coding的笔记")
+    agent.receive_goal("请帮我总结一下关于AI编程的笔记")
     agent.run()

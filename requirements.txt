@@ -1,3 +1,4 @@
-﻿requests
+requests
 pytest
 python-dotenv
+gradio>=4.0.0
